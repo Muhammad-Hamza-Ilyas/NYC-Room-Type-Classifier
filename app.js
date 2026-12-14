@@ -1,9 +1,8 @@
 const $ = (s) => document.querySelector(s);
 
-// Before deploying, replace the second address with your hosted API's address.
 const API_URL = ["localhost", "127.0.0.1", ""].includes(location.hostname)
   ? "http://127.0.0.1:8000"
-  : "https://your-api.example.com";
+  : "https://nyc-room-type-classifier.onrender.com";
 const CLASSES = ["Entire home/apt", "Private room", "Shared room"]; // model.classes_ order
 
 const BOROUGHS = {
