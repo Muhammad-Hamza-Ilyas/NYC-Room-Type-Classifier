@@ -1,8 +1,25 @@
+import os
+import urllib.request
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import joblib
 import pandas as pd
 from pydantic import BaseModel, Field
-import joblib
-from fastapi.middleware.cors import CORSMiddleware
+
+MODEL_PATH = "Model_Pipeline.pk1"
+MODEL_URL = (
+    "https://github.com/Muhammad-Hamza-Ilyas/NYC-Room-Type-Classifier/"
+    "releases/download/v1.0.0/Model_Pipeline.pk1"
+)
+
+
+def ensure_model_exists() -> None:
+  if not os.path.exists(MODEL_PATH):
+    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+
+
+ensure_model_exists()
+model = joblib.load(MODEL_PATH)
 
 app = FastAPI()
 
@@ -26,11 +43,11 @@ COLUMNS = [
     "neighbourhood",
 ]
 
-model = joblib.load("Model_Pipeline.pk1")
 
-# Pydantic Model = the input validation
 class Features(BaseModel):
-  latitude: float = Field(..., ge=-90, le=90, description="Latitude coordinate")
+  latitude: float = Field(
+      ..., ge=-90, le=90, description="Latitude coordinate"
+  )
   longitude: float = Field(
       ..., ge=-180, le=180, description="Longitude coordinate"
   )
@@ -62,15 +79,16 @@ class Features(BaseModel):
 
 @app.get("/")
 def greet():
-  return "Hello Guyss"
+  return {"message": "Hello Guyss"}
 
 
 @app.post("/predict")
 def predict(features: Features):
-  row = pd.DataFrame([features.dict()], columns=COLUMNS)
+  row = pd.DataFrame([features.model_dump()], columns=COLUMNS)
   prediction = model.predict(row)
   probability = model.predict_proba(row)
 
   return {
       "Predicted_room_type": prediction[0],
-      "Probability": probability.tolist()[0]}
+      "Probability": probability.tolist()[0],
+  }
