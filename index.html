@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Room Type Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>What kind of room is this listing?</h1>
+  <p>Enter a New York City listing, or start from a sample.</p>
+  <div id="presets" class="chips"></div>
+</header>
+<main>
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Location</legend>
+      <div id="boroughs" class="chips" role="radiogroup" aria-label="Borough"></div>
+      <div class="grid" id="location">
+        <label class="wide">Neighbourhood
+          <input name="neighbourhood" list="hoods" autocomplete="off"><small></small>
+        </label>
+      </div>
+      <datalist id="hoods"></datalist>
+    </fieldset>
+    <fieldset><legend>Booking and activity</legend><div class="grid" id="numbers"></div></fieldset>
+    <button id="submit" type="submit">Predict room type</button>
+  </form>
+
+  <section class="result" aria-live="polite">
+    <p id="status">Your prediction will appear here.</p>
+    <h2 id="verdict">—</h2>
+    <div id="bars"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

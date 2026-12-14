@@ -1,0 +1,4 @@
+.venv/
+.env
+__pycache__/
+Model_Pipeline.pk1

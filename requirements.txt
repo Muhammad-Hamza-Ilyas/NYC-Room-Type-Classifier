@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+scikit-learn==1.6.1
+numpy>=2
+pandas
+joblib
